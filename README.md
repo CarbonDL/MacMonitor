@@ -1,107 +1,107 @@
 # MacMonitor
 
-**简体中文** · [English](README.en.md)　|　[下载安装包与查看发行说明](https://github.com/CarbonDL/MacMonitor/releases)
+**English** · [简体中文](README.zh-CN.md)　|　[Download MacMonitor and read the release notes](https://github.com/CarbonDL/MacMonitor/releases)
 
-MacMonitor 把 Apple 芯片 Mac 的系统仪表盘和本地 AI 剪贴板放进菜单栏。风扇突然加速时，点开就能对照处理器负载、温度和功耗。写到一半想找回刚才的链接、终端输出或截图，按 `⌥ V` 即可从历史里取回，继续在原来的应用里工作。
+MacMonitor puts a system dashboard and an on-device AI clipboard in the menu bar of your Apple silicon Mac. When the fans spin up, open the dashboard to see load, temperature and power together. When you need the link, terminal output or screenshot you copied a minute ago, press `⌥ V` to bring it back to the app you’re using.
 
-![MacMonitor 菜单栏仪表盘，显示 CPU、GPU、内存压力和功耗](宣传图/GitHub-0.6.1-Crystal-Selected/zh/01-overview.jpg)
+![MacMonitor dashboard showing CPU, GPU, memory pressure and power](宣传图/GitHub-0.6.1-Crystal-Selected/en/01-overview.jpg)
 
-**适用设备**　Apple 芯片 Mac，macOS 13 或更高版本。支持简体中文、英语、日语、韩语和法语。本文展示 **0.6.1**，macOS 26 及以上可使用原生液态玻璃效果，较早系统采用兼容材质。若发行页提供的安装包版本较早，实际功能以该版说明为准。
+**Requirements**　Apple silicon Mac running macOS 13 or later. The interface is available in English, Simplified Chinese, Japanese, Korean and French. This page shows **0.6.1**. On macOS 26 and later the panels use native Liquid Glass where available. Earlier systems use a compatible material. An older installer from Releases will have the features of that release.
 
-## 安装与首次使用
+## Install and get started
 
-1. 前往 [GitHub Releases](https://github.com/CarbonDL/MacMonitor/releases)，选择**应用发行版**，在 **Assets** 中下载 `.pkg`。单独标有 `clipboard-models` 的发行版提供可选模型。
-2. 双击安装包，按 macOS 提示完成安装，从「应用程序」打开 MacMonitor。安装包包含硬件监控辅助程序，安装时系统可能要求管理员授权。若遇到开发者验证提示，请先核对下载来源以及该版的签名说明。
-3. 点击菜单栏图标打开仪表盘。在「设置 → 菜单栏」选择显示样式，在「设置 → 剪贴板」开启历史记录。复制一段文字，再按 `⌥ V`，即可看到第一条记录。
+1. Open [GitHub Releases](https://github.com/CarbonDL/MacMonitor/releases), choose an **application release**, and download the `.pkg` under **Assets**. Releases labeled `clipboard-models` contain optional model downloads.
+2. Run the installer, then open MacMonitor from Applications. The package includes the hardware monitoring helper, so macOS may ask for administrator authorization. If macOS displays a developer verification warning, check the download source and signing notes for that release.
+3. Click the menu bar item to open the dashboard. Choose a layout in **Settings → Menu Bar**. Under **Settings → Clipboard**, turn on clipboard history, copy a line of text and press `⌥ V` to see your first clip.
 
-## 看看 Mac 在忙什么
+## See what your Mac is doing
 
-首页把 CPU、GPU、内存压力和功耗放在一起。需要找原因时，可以展开看每核负载、温度趋势、磁盘读写或进程占用。不同机型和外设能提供的传感器读数有所不同。
+The overview brings CPU, GPU, memory pressure and power into one panel. Drill down to per-core load, temperatures, disk activity or the processes using resources. Available readings depend on the Mac and its connected hardware.
 
-| 风扇控制 | 网络流量 |
+| Fan control | Network traffic |
 | --- | --- |
-| ![用风扇面板选择散热策略并查看左右风扇转速](宣传图/GitHub-0.6.1-Crystal-Selected/zh/02-fan.jpg) | ![下载和上传曲线共用一条时间轴](宣传图/GitHub-0.6.1-Crystal-Selected/zh/03-network.jpg) |
-| 在支持调速的机型上，选择系统自动、静音、均衡、强冷或手动，结合控制温度查看各风扇的 RPM。无风扇 Mac 仍可使用其他监控功能。 | 在同一条时间轴上区分下载和上传峰值。展开网络详情，可查看物理接口流量，以及可用的 Wi-Fi 信号和链路速率。 |
+| ![Fan strategies and separate RPM gauges for each fan](宣传图/GitHub-0.6.1-Crystal-Selected/en/02-fan.jpg) | ![Download and upload rates plotted on a shared timeline](宣传图/GitHub-0.6.1-Crystal-Selected/en/03-network.jpg) |
+| On Macs with controllable fans, choose automatic, quiet, balanced, maximum cooling or manual control. Read each fan’s RPM alongside the control temperature. Fanless Macs can still use the other monitors. | See whether a spike came from a download or an upload. Expand the details for physical interface traffic and, where available, Wi-Fi signal strength and link speed. |
 
-| 电池与供电 | 显示器控制 |
+| Battery and power | Display controls |
 | --- | --- |
-| ![外接电源、电池与 Mac 之间的供电示意和电池读数](宣传图/GitHub-0.6.1-Crystal-Selected/zh/04-battery.jpg) | ![为内置和外接显示器分别选择分辨率与刷新率](宣传图/GitHub-0.6.1-Crystal-Selected/zh/05-displays.jpg) |
-| 看清适配器输入、充电功率和 Mac 的估算用电量，再对照电量、最大容量、温度及循环次数。 | 为每块屏单独选分辨率和刷新率。临时关屏需要保留一块可用屏幕。超过确认时间会尝试恢复，最后一块外屏断开时优先恢复内屏。 |
+| ![Power flow from the adapter to the Mac and battery, with capacity and cycle count](宣传图/GitHub-0.6.1-Crystal-Selected/en/04-battery.jpg) | ![Separate resolution and refresh rate settings for built-in and external displays](宣传图/GitHub-0.6.1-Crystal-Selected/en/05-displays.jpg) |
+| Follow adapter input, battery charging power and estimated Mac consumption. Check charge, maximum capacity, temperature and cycle count alongside the diagram. | Set resolution and refresh rate per display. Turning a screen off requires another available display. A confirmation timeout triggers recovery, and the built-in panel is first in line to wake if the last external screen disconnects. |
 
-**硬盘与外置 SSD。** 在磁盘面板选定目标卷，可以用相同的测试文件、块大小和读取模式比较内外置盘。支持 SMART 温度透传的外置盘也可以在温度页单独显示，能否读取取决于硬盘和转接盒。
+**Storage and external SSDs.** Select a volume in the disk panel and keep the test file size, block size and read mode consistent to compare drives. External SSDs can have their own card on the temperature page when the drive and its enclosure expose SMART temperature data.
 
-**其他桌面工具。** 为鼠标滚轮单独设置方向、速度和平滑滚动，触控板沿用系统设置。在支持的系统上，可按应用调节音量或静音。能上报电量的外设还可开启 20% 低电量提醒。
+**Other desktop controls.** Set direction, speed and smooth scrolling for a mouse wheel while keeping the system trackpad behavior. On supported systems, adjust volume or mute individual apps. Enable a 20% low-battery alert for peripherals that report their charge level.
 
-## 让菜单栏显示你关心的东西
+## Choose what goes in the menu bar
 
-想随时看到数字，可以自定义 CPU、内存、网速或磁盘吞吐量的组合。想把位置留给其他应用，可以只放一个动态图标。在「设置 → 菜单栏 → 菜单栏样式」切换预设、自定义或图标，点击当前图标即可打开仪表盘。
+Keep CPU, memory, network speed or disk throughput in view with a custom layout, or use a single animated icon to save space. Switch between **Presets**, **Custom** and **Icons** in **Settings → Menu Bar → Menu Bar Style**. Clicking the item opens the same dashboard.
 
-![20 款菜单栏动态图标的静止帧，包括猫、鲸鱼和宇宙飞船](宣传图/GitHub-0.6.1-Crystal-Selected/zh/06-pals.jpg)
+![Still frames of all 20 animated menu bar icons, including a cat, whale and flying saucer](宣传图/GitHub-0.6.1-Crystal-Selected/en/06-pals.jpg)
 
-## 找回上一条，或者把几条一起贴出去
+## Retrieve one clip or paste several in order
 
-**快捷剪贴板**适合在当前应用里找回上一条内容。**完整历史**支持按类型、来源应用或自定义集合浏览，预览图片、提取截图文字、收藏片段。对有多个版本的文本，右键可查找相似记录并查看逐行差异，也可以集中管理重复项。
+Use **Quick Clipboard** to retrieve a clip without leaving the app you’re working in. Open the **full history** to browse by type, source app or collection, preview an image, extract text from a screenshot or save a favorite. For text with several revisions, right-click to find a related clip and compare changes line by line. You can also review and merge duplicates.
 
-| 快捷剪贴板 | 粘贴队列 |
+| Quick Clipboard | Paste queue |
 | --- | --- |
-| ![明亮背景上的快捷剪贴板，可预览文字、链接、图片和代码](宣传图/GitHub-0.6.1-Crystal-Selected/zh/07-quick.jpg) | ![粘贴队列中的项目名称、网址和备注按顺序排列](宣传图/GitHub-0.6.1-Crystal-Selected/zh/08-queue.jpg) |
-| 按 `⌥ V` 呼出面板，搜索或选中卡片，把内容贴回光标所在位置。 | 填表时先依次选中项目名、网址、备注，每次按 `⌃ ⌥ C`。回到表单，在每个字段按一次 `⌃ ⌥ V`。也可以从历史里多选后一起入队。 |
+| ![Quick Clipboard on a light backdrop with text, link, image and code cards](宣传图/GitHub-0.6.1-Crystal-Selected/en/07-quick.jpg) | ![A project name, URL and note in the order they will be pasted](宣传图/GitHub-0.6.1-Crystal-Selected/en/08-queue.jpg) |
+| Press `⌥ V`, search or select a card, and paste it at the cursor. | Filling out a form? Select the project name, URL and note in turn, pressing `⌃ ⌥ C` for each. Return to the form and press `⌃ ⌥ V` once per field. You can also select several history items and queue them together. |
 
-| 操作 | 默认快捷键 |
+| Action | Default shortcut |
 | --- | --- |
-| 打开快捷剪贴板 | `⌥ V` |
-| 打开完整剪贴板 | `⌃ ⇧ V`，先在剪贴板设置中启用 |
-| 复制当前选区并加入队列 | `⌃ ⌥ C` |
-| 粘贴队列中的下一项 | `⌃ ⌥ V` |
+| Open Quick Clipboard | `⌥ V` |
+| Open full clipboard history | `⌃ ⇧ V` after enabling it in Clipboard settings |
+| Copy the current selection into the queue | `⌃ ⌥ C` |
+| Paste the next queued item | `⌃ ⌥ V` |
 
-快捷键可在「设置 → 剪贴板」修改。`⌃` 表示 Control，`⌥` 表示 Option，`⇧` 表示 Shift。普通复制粘贴仍然用 `⌘ C` 和 `⌘ V`。
+Customize these in **Settings → Clipboard**. The symbols stand for Control (`⌃`), Option (`⌥`) and Shift (`⇧`). Standard copy and paste still use `⌘ C` and `⌘ V`.
 
-## 本地 AI 能帮你找什么
+## What can on-device AI find?
 
-**只记得画面，也可以找图。** 比如你忘了文件名，只记得一艘帆船停在水面上。在剪贴板里输入 `a sailboat on the water`，图像模型会根据画面内容寻找匹配项。这个功能需要「图片特征识别」和「图像查询编码器」两个模块。
+**A picture you remember by sight.** If you’ve forgotten the filename but remember a boat on the water, search your clipboard for `a sailboat on the water`. The visual models match the description to the picture. This requires both **Image recognition** and the **Image query encoder**.
 
-![根据水上帆船的描述匹配一张照片](宣传图/GitHub-0.6.1-Crystal-Selected/zh/09-image-search.jpg)
+![A sailboat photo matched to the query “a sailboat on the water”](宣传图/GitHub-0.6.1-Crystal-Selected/en/09-image-search.jpg)
 
-| 跨语言找文字 | 分清开发内容 |
+| Search across languages | Tell developer clips apart |
 | --- | --- |
-| ![中文查询匹配含有发车时间的英文记录](宣传图/GitHub-0.6.1-Crystal-Selected/zh/10-semantic.jpg) | ![编译输出、测试报告和终端会话的分类示例](宣传图/GitHub-0.6.1-Crystal-Selected/zh/11-terminal.jpg) |
-| 安装多语言文本检索后，用中文问「火车几点出发」，也可以找到写着 *The train departs at eight in the morning* 的英文记录。 | 同样是从终端复制的文字，编译进度、测试结果和带提示符的交互记录可以得到不同的预测类别，方便回头查找。 |
+| ![An English question matched to a Chinese note about a train departure](宣传图/GitHub-0.6.1-Crystal-Selected/en/10-semantic.jpg) | ![Build output, a test report and a shell session classified separately](宣传图/GitHub-0.6.1-Crystal-Selected/en/11-terminal.jpg) |
+| With multilingual search installed, ask “What time does the train leave?” to find the Chinese note “列车上午八点发车。” | Build progress, test results and interactive shell sessions may all come from the same terminal. Their structure helps MacMonitor assign a more specific category. |
 
-**把截图变成可以确认的操作。** 在剪贴板设置开启「剪贴板操作建议」，复制「明天下午三点去取样品」这样的文字或截图。识别出待办后，可以修改标题、日期和时间，确认后才写入系统提醒事项。登录截图也能从预览中扫描，解锁 MacMonitor 自己的密码库，核对账号与可见密码后保存。
+**Turn a screenshot into an action you can review.** Enable **Clipboard suggestions** in Clipboard settings and copy text or a screenshot such as “Pick up the samples tomorrow at 3 pm.” When MacMonitor recognizes a task, you can edit its title, date and time before adding it to Apple Reminders. For a login screenshot, use Scan in the image preview, unlock MacMonitor’s own vault, then review the account and visible password before saving.
 
-![识别截图中的任务，在确认面板编辑日期和时间后添加提醒](宣传图/GitHub-0.6.1-Crystal-Selected/zh/12-reminder.jpg)
+![Review a task recognized in a screenshot and adjust the date and time before saving](宣传图/GitHub-0.6.1-Crystal-Selected/en/12-reminder.jpg)
 
-### 哪些模型需要下载？
+### Which models do I need?
 
-基础搜索、分类和推荐随应用安装，可离线使用。目录分类模型使用超过 **1,000 万条去重样本**自主训练。下表是三个独立可选模块的下载大小。
+Basic search, classification and suggestions ship with the app and work offline. MacMonitor’s own folder classifier was trained on **over 10 million unique samples**. Three optional downloads extend these features.
 
-| 可选模块 | 下载量 | 用途 |
+| Optional model | Download | What it adds |
 | --- | ---: | --- |
-| 多语言文本检索 | 44.0 MB | 按含义跨语言找文字 |
-| 图片特征识别 | 88.6 MB | 提取照片和截图的视觉特征 |
-| 图像查询编码器 | 92.8 MB | 将文字描述与图片特征匹配，配合上一项使用 |
+| Multilingual text search | 44.0 MB | Retrieve text by meaning across languages |
+| Image recognition | 88.6 MB | Extract visual features from photos and screenshots |
+| Image query encoder | 92.8 MB | Match a text description to visual features, together with Image recognition |
 
-打开「设置 → 剪贴板 → 可选 AI 模型」可单独安装、取消下载、逐个卸载或全部卸载。网络较慢时会自动尝试备用线路，也可以导入官方模型 ZIP。同版本模型会复用，卸载后只有再次选择安装才会下载。搜索、分类和图片分析在 Mac 本机运行。
+Open **Settings → Clipboard → Optional AI models** to install a module, cancel a download, remove one module or remove them all. Downloads can switch to a fallback source on a slow connection, and you can import an official model ZIP. The app reuses an installed model of the same version. Removing a module keeps it uninstalled until you choose to install it again. Search, classification and image analysis run on your Mac.
 
-## 历史记录、隐私与权限
+## History, privacy and permissions
 
-- **记录与保留时间。** 可以暂停记录，为历史和「最近删除」分别设置保留天数或永久保存。历史到期会永久清理，也包括收藏和置顶项目。存储管理按记录类型统计，可按大小排序、预览再删除。可选 AI 模型单独管理。
-- **复制文件与拖入文件。** 在 Finder 复制文件时，历史保存引用。直接把文件拖入剪贴板时会保留本地副本，拖入文件夹则保存引用。原文件移动或删除后，旧引用可能无法再粘贴。
-- **密码与截图。** 应用会跳过标记为机密或临时的剪贴板内容。密码库解锁后可按名称、账号或备注搜索。扫描并保存登录条目后，原截图仍在历史里，可以单独删除。
-- **按功能授权。** 直接向其他应用粘贴或复制选区入队需要辅助功能权限；写入系统提醒事项需要提醒事项权限。检查更新和下载可选模型会访问网络。系统监控和剪贴板 AI 处理在本机完成。
+- **Recording and retention.** Pause recording or set separate retention periods for history and Recently Deleted, including Forever. Expired history is permanently removed, including favorites and pinned items. Storage management lets you sort clips by size, preview them and remove selected records. Optional model storage is managed separately.
+- **Copying files vs. dropping files.** Copying a file in Finder stores a reference. Dropping a file into Clipboard saves a local copy. Dropping a folder stores a reference. Moving or deleting the original can break a reference.
+- **Passwords and screenshots.** MacMonitor skips clipboard items marked confidential or transient. Once unlocked, the vault can be searched by name, account or note. Saving a login from a screenshot leaves the original screenshot in history, where you can delete it separately.
+- **Permissions by feature.** Pasting into another app or copying its selection into the queue needs Accessibility access. Writing to Apple Reminders needs Reminders access. Update checks and optional model downloads use the network. Hardware monitoring and clipboard AI processing take place on your Mac.
 
-## 常见问题
+## Common questions
 
-**能打开快捷面板，却贴不到目标应用？** 在「系统设置 → 隐私与安全性 → 辅助功能」检查 MacMonitor 的授权，回到目标应用，将光标放入可编辑区域后再呼出面板。
+**Why does Quick Clipboard open but fail to paste?** Check MacMonitor under **System Settings → Privacy & Security → Accessibility**. Return to the target app, place the cursor in an editable field and open Quick Clipboard again.
 
-**风扇、功耗或 SSD 温度没有读数？** 先确认使用完整安装包，以便硬件辅助程序随应用安装。无风扇机型、未开放相应传感器的系统，以及无法透传 SMART 的转接盒，都可能缺少部分读数。
+**Why is a fan, power or SSD temperature reading missing?** Use the full installer so the hardware helper is installed with the app. A fanless Mac has no fan RPM to report, some sensors are model-specific, and some external enclosures do not pass SMART readings through.
 
-**在哪里更新或反馈问题？** 在应用的「软件更新」窗口检查更新，也可从发行页手动下载。反馈时附上 Mac 型号、macOS 版本、MacMonitor 版本和复现步骤。截图请选用不含私人剪贴板内容的示例。[发行记录](https://github.com/CarbonDL/MacMonitor/releases) · [问题反馈](https://github.com/CarbonDL/MacMonitor/issues)
+**Where can I update or report an issue?** Use the app’s **Software Update** window or download an installer from Releases. For a bug report, include your Mac model, macOS version, MacMonitor version and steps to reproduce it. Use sample clips in screenshots so you can share them without exposing private content. [Release history](https://github.com/CarbonDL/MacMonitor/releases) · [Issue tracker](https://github.com/CarbonDL/MacMonitor/issues)
 
 <details>
-<summary>持有完整开发源码时，如何构建和测试？</summary>
+<summary>Building and testing from a full development checkout</summary>
 
-在装有 Xcode 的 Mac 上，从项目根目录运行以下命令。应用打包脚本会复制本地化资源和 Sparkle 框架，并编译内置 Core ML 模型。
+On a Mac with Xcode installed, run these commands from the project root. The app packaging script copies the localizations and Sparkle framework and compiles the bundled Core ML models.
 
 ```bash
 swift test
@@ -109,10 +109,10 @@ bash Scripts/package_app.sh debug
 open .build/MacMonitor.app
 ```
 
-运行 `bash Scripts/build_pkg.sh` 可构建含硬件辅助程序的 Release 安装包，输出到 `dist/MacMonitor Installer.pkg`。
+Run `bash Scripts/build_pkg.sh` to create a Release installer with the hardware helper at `dist/MacMonitor Installer.pkg`.
 
 </details>
 
-## 许可
+## License
 
-MacMonitor 由 Carbon 开发，供个人非商业使用免费。商业使用、再分发或修改须事先获得书面许可。随附第三方组件和模型依各自许可证分发。[MacMonitor 许可全文](https://github.com/CarbonDL/MacMonitor/blob/main/LICENSE)
+MacMonitor is proprietary software developed by Carbon and is free for personal, non-commercial use. Commercial use, redistribution and modification require prior written permission. Bundled third-party components and models carry their respective licenses. [Full MacMonitor license](https://github.com/CarbonDL/MacMonitor/blob/main/LICENSE)
