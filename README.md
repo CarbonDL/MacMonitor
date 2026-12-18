@@ -1,75 +1,118 @@
 # MacMonitor
 
-**MacMonitor** is a free macOS menu bar monitoring tool developed by Carbon, designed for Macs with Apple silicon.
+**简体中文** · [English](README.en.md)　|　[下载安装包与查看发行说明](https://github.com/CarbonDL/MacMonitor/releases)
 
-### Features
+MacMonitor 把 Apple 芯片 Mac 的系统仪表盘和本地 AI 剪贴板放进菜单栏。风扇突然加速时，点开就能对照处理器负载、温度和功耗。写到一半想找回刚才的链接、终端输出或截图，按 `⌥ V` 即可从历史里取回，继续在原来的应用里工作。
 
-- **Menu Bar Monitoring:** View CPU and memory usage directly in the menu bar, with customizable display modes including dual-line numbers, CPU percentage, usage bars, or icon-only mode.
-- **Detailed System Monitoring:** Open the monitoring panel to view temperatures, fan speeds, disk I/O, network traffic, and power consumption for supported components, including the CPU, GPU, Neural Engine, and other hardware.
-- **Multilingual Support:** Available in Simplified Chinese, English, Japanese, Korean, and French. The language can automatically follow your system settings or be selected manually.
-  
-<img width="2000" height="1200" alt="01-Overview" src="https://github.com/user-attachments/assets/c186709e-4435-4550-a931-c78a67f9c707" />
-<img width="2000" height="1200" alt="05-Network" src="https://github.com/user-attachments/assets/853a0b16-0bb9-4649-b999-66ce43b78a95" />
-<img width="2000" height="1200" alt="04-Storage" src="https://github.com/user-attachments/assets/c9de8606-88a9-44d2-be37-4a71651f4d47" />
-<img width="2000" height="1200" alt="03-Thermals" src="https://github.com/user-attachments/assets/c8483c93-0323-4498-836a-1f0289dd1044" />
-<img width="2000" height="1200" alt="02-Power" src="https://github.com/user-attachments/assets/9b0271bd-1783-4ca3-9043-d98d752f9ec1" />
-<img width="2000" height="1200" alt="06-Battery" src="https://github.com/user-attachments/assets/82cfc4d8-940a-4aa6-bd2c-d30bfd04e127" />
+![MacMonitor 菜单栏仪表盘，显示 CPU、GPU、内存压力和功耗](宣传图/GitHub-0.6.1-Crystal-Selected/zh/01-overview.jpg)
 
+**适用设备**　Apple 芯片 Mac，macOS 13 或更高版本。支持简体中文、英语、日语、韩语和法语。本文展示 **0.6.1**，macOS 26 及以上可使用原生液态玻璃效果，较早系统采用兼容材质。若发行页提供的安装包版本较早，实际功能以该版说明为准。
 
-## Download and Installation
+## 安装与首次使用
 
-Download the `.pkg` installer from the **Assets** section below, then double-click the downloaded file and follow the on-screen installation instructions.
+1. 前往 [GitHub Releases](https://github.com/CarbonDL/MacMonitor/releases)，选择**应用发行版**，在 **Assets** 中下载 `.pkg`。单独标有 `clipboard-models` 的发行版提供可选模型。
+2. 双击安装包，按 macOS 提示完成安装，从「应用程序」打开 MacMonitor。安装包包含硬件监控辅助程序，安装时系统可能要求管理员授权。若遇到开发者验证提示，请先核对下载来源以及该版的签名说明。
+3. 点击菜单栏图标打开仪表盘。在「设置 → 菜单栏」选择显示样式，在「设置 → 剪贴板」开启历史记录。复制一段文字，再按 `⌥ V`，即可看到第一条记录。
 
-### Important: macOS Security Warning
+## 看看 Mac 在忙什么
 
-**MacMonitor is currently distributed without an Apple Developer ID signature or Apple notarization.**
+首页把 CPU、GPU、内存压力和功耗放在一起。需要找原因时，可以展开看每核负载、温度趋势、磁盘读写或进程占用。不同机型和外设能提供的传感器读数有所不同。
 
-As a result, when opening the installer or launching MacMonitor for the first time, macOS may display a security warning such as:
+| 风扇控制 | 网络流量 |
+| --- | --- |
+| ![用风扇面板选择散热策略并查看左右风扇转速](宣传图/GitHub-0.6.1-Crystal-Selected/zh/02-fan.jpg) | ![下载和上传曲线共用一条时间轴](宣传图/GitHub-0.6.1-Crystal-Selected/zh/03-network.jpg) |
+| 在支持调速的机型上，选择系统自动、静音、均衡、强冷或手动，结合控制温度查看各风扇的 RPM。无风扇 Mac 仍可使用其他监控功能。 | 在同一条时间轴上区分下载和上传峰值。展开网络详情，可查看物理接口流量，以及可用的 Wi-Fi 信号和链路速率。 |
 
-- "Apple cannot check it for malicious software."
-- "macOS cannot verify that this app is free from malware."
-- "The developer cannot be verified."
+| 电池与供电 | 显示器控制 |
+| --- | --- |
+| ![外接电源、电池与 Mac 之间的供电示意和电池读数](宣传图/GitHub-0.6.1-Crystal-Selected/zh/04-battery.jpg) | ![为内置和外接显示器分别选择分辨率与刷新率](宣传图/GitHub-0.6.1-Crystal-Selected/zh/05-displays.jpg) |
+| 看清适配器输入、充电功率和 Mac 的估算用电量，再对照电量、最大容量、温度及循环次数。 | 为每块屏单独选分辨率和刷新率。临时关屏需要保留一块可用屏幕。超过确认时间会尝试恢复，最后一块外屏断开时优先恢复内屏。 |
 
-These warnings may appear because MacMonitor has not yet completed Apple's developer verification and notarization process. They do not necessarily indicate that the software contains malware, but they also do not guarantee that it is safe.
+**硬盘与外置 SSD。** 在磁盘面板选定目标卷，可以用相同的测试文件、块大小和读取模式比较内外置盘。支持 SMART 温度透传的外置盘也可以在温度页单独显示，能否读取取决于硬盘和转接盒。
 
-**If you downloaded MacMonitor from the official GitHub release and trust the source, you can manually allow it to open:**
+**其他桌面工具。** 为鼠标滚轮单独设置方向、速度和平滑滚动，触控板沿用系统设置。在支持的系统上，可按应用调节音量或静音。能上报电量的外设还可开启 20% 低电量提醒。
 
-1. Double-click the downloaded `.pkg` installer.
-2. If macOS blocks the installer, dismiss the warning.
-3. Open **System Settings** on your Mac.
-4. Navigate to **Privacy & Security**.
-5. Scroll down to the **Security** section.
-6. Find the message indicating that MacMonitor was blocked, then click **Open Anyway**.
-7. If prompted, enter your Mac login password or authenticate with Touch ID.
-8. Confirm by clicking **Open** or **Open Anyway**, then continue the installation.
+## 让菜单栏显示你关心的东西
 
-Once authorized, macOS will normally remember your decision, allowing you to open MacMonitor without repeating these steps.
+想随时看到数字，可以自定义 CPU、内存、网速或磁盘吞吐量的组合。想把位置留给其他应用，可以只放一个动态图标。在「设置 → 菜单栏 → 菜单栏样式」切换预设、自定义或图标，点击当前图标即可打开仪表盘。
 
-**Note:** Only override this warning if you obtained the installer from a trusted source. If macOS explicitly reports that the file contains malware, is damaged, or has been tampered with, do not bypass the warning.
+![20 款菜单栏动态图标的静止帧，包括猫、鲸鱼和宇宙飞船](宣传图/GitHub-0.6.1-Crystal-Selected/zh/06-pals.jpg)
 
-## Privacy and Data Security
+## 找回上一条，或者把几条一起贴出去
 
-**MacMonitor is designed with privacy in mind.**
+**快捷剪贴板**适合在当前应用里找回上一条内容。**完整历史**支持按类型、来源应用或自定义集合浏览，预览图片、提取截图文字、收藏片段。对有多个版本的文本，右键可查找相似记录并查看逐行差异，也可以集中管理重复项。
 
-Its primary purpose is to display hardware and system performance information directly on your Mac.
+| 快捷剪贴板 | 粘贴队列 |
+| --- | --- |
+| ![明亮背景上的快捷剪贴板，可预览文字、链接、图片和代码](宣传图/GitHub-0.6.1-Crystal-Selected/zh/07-quick.jpg) | ![粘贴队列中的项目名称、网址和备注按顺序排列](宣传图/GitHub-0.6.1-Crystal-Selected/zh/08-queue.jpg) |
+| 按 `⌥ V` 呼出面板，搜索或选中卡片，把内容贴回光标所在位置。 | 填表时先依次选中项目名、网址、备注，每次按 `⌃ ⌥ C`。回到表单，在每个字段按一次 `⌃ ⌥ V`。也可以从历史里多选后一起入队。 |
 
-- **Local Monitoring:** Hardware metrics such as CPU usage, memory usage, temperatures, fan speeds, disk I/O, and power consumption are processed locally.
-- **No Monitoring Data Uploads:** MacMonitor does not transmit the collected system performance metrics to external servers.
-- **Privacy by Design:** The monitoring functionality does not require access to your personal documents, photos, passwords, or browsing history.
-- **No Tracking for Monitoring:** System monitoring is intended to operate without transmitting personal activity information to third parties.
+| 操作 | 默认快捷键 |
+| --- | --- |
+| 打开快捷剪贴板 | `⌥ V` |
+| 打开完整剪贴板 | `⌃ ⇧ V`，先在剪贴板设置中启用 |
+| 复制当前选区并加入队列 | `⌃ ⌥ C` |
+| 粘贴队列中的下一项 | `⌃ ⌥ V` |
 
-The macOS security warning described above is related to Apple's application signing and verification requirements, rather than evidence that MacMonitor is collecting or leaking personal information.
+快捷键可在「设置 → 剪贴板」修改。`⌃` 表示 Control，`⌥` 表示 Option，`⇧` 表示 Shift。普通复制粘贴仍然用 `⌘ C` 和 `⌘ V`。
 
-MacMonitor aims to provide a lightweight, transparent, and privacy-conscious monitoring experience.
+## 本地 AI 能帮你找什么
 
-## License
+**只记得画面，也可以找图。** 比如你忘了文件名，只记得一艘帆船停在水面上。在剪贴板里输入 `a sailboat on the water`，图像模型会根据画面内容寻找匹配项。这个功能需要「图片特征识别」和「图像查询编码器」两个模块。
 
-MacMonitor is proprietary software developed by Carbon.
+![根据水上帆船的描述匹配一张照片](宣传图/GitHub-0.6.1-Crystal-Selected/zh/09-image-search.jpg)
 
-**Free for personal, non-commercial use only.**
+| 跨语言找文字 | 分清开发内容 |
+| --- | --- |
+| ![中文查询匹配含有发车时间的英文记录](宣传图/GitHub-0.6.1-Crystal-Selected/zh/10-semantic.jpg) | ![编译输出、测试报告和终端会话的分类示例](宣传图/GitHub-0.6.1-Crystal-Selected/zh/11-terminal.jpg) |
+| 安装多语言文本检索后，用中文问「火车几点出发」，也可以找到写着 *The train departs at eight in the morning* 的英文记录。 | 同样是从终端复制的文字，编译进度、测试结果和带提示符的交互记录可以得到不同的预测类别，方便回头查找。 |
 
-Copyright © 2026 Carbon. All rights reserved.
+**把截图变成可以确认的操作。** 在剪贴板设置开启「剪贴板操作建议」，复制「明天下午三点去取样品」这样的文字或截图。识别出待办后，可以修改标题、日期和时间，确认后才写入系统提醒事项。登录截图也能从预览中扫描，解锁 MacMonitor 自己的密码库，核对账号与可见密码后保存。
 
-Commercial use, redistribution, and modification are prohibited without prior written permission.
+![识别截图中的任务，在确认面板编辑日期和时间后添加提醒](宣传图/GitHub-0.6.1-Crystal-Selected/zh/12-reminder.jpg)
 
-See the [LICENSE](LICENSE) file for details.
+### 哪些模型需要下载？
+
+基础搜索、分类和推荐随应用安装，可离线使用。目录分类模型使用超过 **1,000 万条去重样本**自主训练。下表是三个独立可选模块的下载大小。
+
+| 可选模块 | 下载量 | 用途 |
+| --- | ---: | --- |
+| 多语言文本检索 | 44.0 MB | 按含义跨语言找文字 |
+| 图片特征识别 | 88.6 MB | 提取照片和截图的视觉特征 |
+| 图像查询编码器 | 92.8 MB | 将文字描述与图片特征匹配，配合上一项使用 |
+
+打开「设置 → 剪贴板 → 可选 AI 模型」可单独安装、取消下载、逐个卸载或全部卸载。网络较慢时会自动尝试备用线路，也可以导入官方模型 ZIP。同版本模型会复用，卸载后只有再次选择安装才会下载。搜索、分类和图片分析在 Mac 本机运行。
+
+## 历史记录、隐私与权限
+
+- **记录与保留时间。** 可以暂停记录，为历史和「最近删除」分别设置保留天数或永久保存。历史到期会永久清理，也包括收藏和置顶项目。存储管理按记录类型统计，可按大小排序、预览再删除。可选 AI 模型单独管理。
+- **复制文件与拖入文件。** 在 Finder 复制文件时，历史保存引用。直接把文件拖入剪贴板时会保留本地副本，拖入文件夹则保存引用。原文件移动或删除后，旧引用可能无法再粘贴。
+- **密码与截图。** 应用会跳过标记为机密或临时的剪贴板内容。密码库解锁后可按名称、账号或备注搜索。扫描并保存登录条目后，原截图仍在历史里，可以单独删除。
+- **按功能授权。** 直接向其他应用粘贴或复制选区入队需要辅助功能权限；写入系统提醒事项需要提醒事项权限。检查更新和下载可选模型会访问网络。系统监控和剪贴板 AI 处理在本机完成。
+
+## 常见问题
+
+**能打开快捷面板，却贴不到目标应用？** 在「系统设置 → 隐私与安全性 → 辅助功能」检查 MacMonitor 的授权，回到目标应用，将光标放入可编辑区域后再呼出面板。
+
+**风扇、功耗或 SSD 温度没有读数？** 先确认使用完整安装包，以便硬件辅助程序随应用安装。无风扇机型、未开放相应传感器的系统，以及无法透传 SMART 的转接盒，都可能缺少部分读数。
+
+**在哪里更新或反馈问题？** 在应用的「软件更新」窗口检查更新，也可从发行页手动下载。反馈时附上 Mac 型号、macOS 版本、MacMonitor 版本和复现步骤。截图请选用不含私人剪贴板内容的示例。[发行记录](https://github.com/CarbonDL/MacMonitor/releases) · [问题反馈](https://github.com/CarbonDL/MacMonitor/issues)
+
+<details>
+<summary>持有完整开发源码时，如何构建和测试？</summary>
+
+在装有 Xcode 的 Mac 上，从项目根目录运行以下命令。应用打包脚本会复制本地化资源和 Sparkle 框架，并编译内置 Core ML 模型。
+
+```bash
+swift test
+bash Scripts/package_app.sh debug
+open .build/MacMonitor.app
+```
+
+运行 `bash Scripts/build_pkg.sh` 可构建含硬件辅助程序的 Release 安装包，输出到 `dist/MacMonitor Installer.pkg`。
+
+</details>
+
+## 许可
+
+MacMonitor 由 Carbon 开发，供个人非商业使用免费。商业使用、再分发或修改须事先获得书面许可。随附第三方组件和模型依各自许可证分发。[MacMonitor 许可全文](https://github.com/CarbonDL/MacMonitor/blob/main/LICENSE)
